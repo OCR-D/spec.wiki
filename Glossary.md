@@ -155,7 +155,9 @@ Controlled term: `recognition/font-identification`
 
 > ISSUE: https://github.com/OCR-D/spec/issues/41
 
-Controlled term: `gray_normalized`.
+Controlled term:
+  - `gray_normalized` (`comments` in file)
+  - `preprocessing/optimization/cropping` (step)
 
 Gray normalization is similar to binarization but instead of a purely bitonal
 image, the output can also contain shades of gray to avoid inadvertently
@@ -193,22 +195,28 @@ blocks is called [block segmentation](#block-segmentation).
 Segment an image into [blocks](#block). Also determines whether this is a text
 or non-text block (e.g. images).
 
-Controlled term: `SEG-BLOCK`
+Controlled term:
+- `SEG-BLOCK` (`USE`)
+- `layout/segmentation/region` (step)
 
 ### Block classification
 
-Determine the [type](#block type) of a detected block.
+Determine the [type](#block-type) of a detected block.
 
 ### Line segmentation
 Segment [blocks](#block) into [textlines](#textline).
 
-Controlled term: `SEG-LINE`
+Controlled term:
+- `SEG-LINE` (`USE`)
+- `layout/segmentation/line` (step)
 
 ### Word segmentation
 
 Segment a [textline](#textline) into [words](#word)
 
-Controlled term: `SEG-WORD`
+Controlled term:
+- `SEG-LINE` (`USE`)
+- `layout/segmentation/word` (step)
 
 ### Glyph segmentation
 
