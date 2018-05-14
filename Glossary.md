@@ -9,6 +9,7 @@
 	* [Glyph](#glyph)
 	* [Grapheme Cluster](#grapheme-cluster)
 	* [Line](#line)
+	* [Reading Order](#reading-order)
 	* [Region](#region)
 	* [Symbol](#symbol)
 	* [TextLine](#textline)
@@ -22,9 +23,11 @@
 	* [Binarization](#binarization)
 	* [Dewarping](#dewarping)
 	* [Despeckling](#despeckling)
-	* [Dewskewing](#dewskewing)
+	* [Deskewing](#deskewing)
+	* [Font indentification](#font-indentification)
 	* [Grayscale normalization](#grayscale-normalization)
 	* [Document analysis](#document-analysis)
+	* [Reading order detection](#reading-order-detection)
 	* [Cropping](#cropping)
 	* [Border removal](#border-removal)
 	* [Segmentation](#segmentation)
@@ -38,6 +41,13 @@
 	* [Ground Truth repository](#ground-truth-repository)
 	* [Research data repository](#research-data-repository)
 	* [Model repository](#model-repository)
+* [OCR-D modules](#ocr-d-modules)
+	* [Image preprocessing](#image-preprocessing)
+	* [Layout analysis](#layout-analysis)
+	* [Text recognition and optimization](#text-recognition-and-optimization)
+	* [Model training](#model-training)
+	* [Long-term preservation](#long-term-preservation)
+	* [Quality assurance](#quality-assurance)
 
 <!-- END-MARKDOWN-TOC -->
 
@@ -109,7 +119,7 @@ generated from PAGE-XML of the [Ground Truth](#ground-truth).
 
 Binarization means converting all colors in an image to either black or white.
 
-Controlled term: `binarized`
+Controlled term: `binarized` (`comments` of a mets:file), `preprocessing/optimization/binarization` (`step` in ocrd-tool.json)
 
 See [Felix' Niklas interactive demo](http://felixniklas.com/imageprocessing/binarization)
 
@@ -119,15 +129,27 @@ Manipulating an image in such a way that it is rectangular, all text lines are
 parallel to bottom/top edge of page and creases/folds/curving of page into
 spine of book has been corrected.
 
+Controlled term: `preprocessing/optimization/dewarping`
+
 See [Matt Zucker's entry on Dewarping](https://mzucker.github.io/2016/08/15/page-dewarping.html).
 
 ### Despeckling
 
 Remove artifacts such as smudges, ink blots, underlinings etc. from an image.
 
-### Dewskewing
+Controlled term: `preprocessing/optimization/despeckling`
+
+### Deskewing
 
 Rotate image so that all text lines are horizontal.
+
+Controlled term: `preprocessing/optimization/deskewing`
+
+### Font indentification
+
+Detecting the font type used in the document. Can happen after an initial OCR run or before.
+
+Controlled term: `recognition/font-identification`
 
 ### Grayscale normalization
 
@@ -151,6 +173,8 @@ Detects the [reading order](#reading-order) of [blocks](#block).
 
 Detecting the print space in a page, as opposed to the margins. It is a form of
 [block segmentation](#block-segmentation)
+
+Controlled term: `preprocessing/optimization/cropping`.
 
 ### Border removal
 
@@ -223,3 +247,32 @@ Contains all trained (OCR) models for document analysis. The model repository
 must be available locally. Ideally, a publicly available model repository will
 be developed.
 
+
+## OCR-D modules
+
+The [OCR-D project](https://ocr-d.de) divided the various elements of an OCR
+workflow into six modules.
+
+### Image preprocessing
+
+**TODO**
+
+### Layout analysis
+
+**TODO**
+
+### Text recognition and optimization
+
+**TODO**
+
+### Model training
+
+**TODO**
+
+### Long-term preservation
+
+**TODO**
+
+### Quality assurance
+
+**TODO**
