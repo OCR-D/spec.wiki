@@ -100,9 +100,9 @@ A word is a sequence of [glyphs](#glyph) not containing any word-bounding whites
 Ground Truth (GT) in the context of OCR-D is transcriptions in PAGE-XML format in
 combination with the original image.
 
-We distinguish several different usage scenarios for GT:
+We distinguish different usage scenarios for GT:
 
-#### "Referenzdaten"
+#### Reference data
 
 **TODO**
 
