@@ -95,20 +95,22 @@ A word is a sequence of [glyphs](#glyph) not containing any word-bounding whites
 
 ## Data
 
-### Evaluation data
-
-**TODO**
-
 ### Ground Truth
 
-Ground Truth in the context of OCR-D is transcriptions in PAGE-XML format in
+Ground Truth (GT) in the context of OCR-D is transcriptions in PAGE-XML format in
 combination with the original image.
 
-### "Referenzdaten"
+We distinguish several different usage scenarios for GT:
+
+#### "Referenzdaten"
 
 **TODO**
 
-### Training data
+#### Evaluation data
+
+**TODO**
+
+#### Training data
 
 Most LSTM will be trained on line transcription/line image tuples. These can be
 generated from PAGE-XML of the [Ground Truth](#ground-truth).
