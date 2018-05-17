@@ -121,7 +121,7 @@ are guaranteed to be recorded manually.
 
 Many OCR-related tools need to be adapted to the specific domain of the works which are to
 be processed. This domain adaptation is called *training*. Data used to guide this process
-are called *training data*. It is essential that those parts of these data which are feed
+are called *training data*. It is essential that those parts of these data which are fed
 to the training algorithm are captured manually.
 
 ## Activities
