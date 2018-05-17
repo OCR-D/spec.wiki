@@ -98,22 +98,31 @@ A word is a sequence of [glyphs](#glyph) not containing any word-bounding whites
 ### Ground Truth
 
 Ground Truth (GT) in the context of OCR-D is transcriptions in PAGE-XML format in
-combination with the original image.
+combination with the original image. Significant parts of the GT have been created
+manually.
 
 We distinguish different usage scenarios for GT:
 
 #### Reference data
 
-**TODO**
+With the term *reference data*, we refer to data which are intended to illustrate
+the different stages of an OCR/OLR process on representative materials. They are
+supposed to enable an assessment of common difficulties and challenges when
+running certain analysis operations and are therefore completely annotated
+manually at all levels.
 
 #### Evaluation data
 
-**TODO**
+*Evaluation data* are used to quantitatively evaluate the performance of OCR tools
+and/or algorithms. Parts of these data which correspond to the tool(s) under consideration
+are guaranteed to be recorded manually.
 
 #### Training data
 
-Most LSTM will be trained on line transcription/line image tuples. These can be
-generated from PAGE-XML of the [Ground Truth](#ground-truth).
+Many OCR-related tools need to be adapted to the specific domain of the works which are to
+be processed. This domain adaptation is called *training*. Data used to guide this process
+are called *training data*. It is essential that those parts of these data which are feed
+to the training algorithm are captured manually.
 
 ## Activities
 
