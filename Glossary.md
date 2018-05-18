@@ -1,6 +1,6 @@
 # OCR-D Glossary
 
-> Glossary of terms from the domain of image processing/OCR as used within the OCR-D framework
+> Glossary of terms from the domain of image processing/OCR as used within OCR-D
 
 <!-- BEGIN-MARKDOWN-TOC -->
 * [Layout and Typography](#layout-and-typography)
