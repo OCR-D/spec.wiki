@@ -55,7 +55,7 @@
 
 ### Block
 
-A block is a polygon inside a page.
+A block is a region described by a polygon inside a page.
 
 ### Block type
 
@@ -75,11 +75,11 @@ See [TextLine](#textline)
 
 ### Reading Order
 
-Reading order is the intended order of regions within a document.
+Reading order is the intended order of [blocks](#block) within a document.
 
 ### Region
 
-See [Region](#Region)
+See [Block](#block)
 
 ### Symbol
 
@@ -87,7 +87,7 @@ See [Glyph](#glyph)
 
 ### TextLine
 
-A TextLine is a [block](#block) of text without line breaks.
+A TextLine is a [block](#block) of text without line break.
 
 ### Word
 
@@ -136,7 +136,7 @@ See [Felix' Niklas interactive demo](http://felixniklas.com/imageprocessing/bina
 
 ### Dewarping
 
-Manipulating an image in such a way that it is rectangular, all text lines are
+Manipulating an image in such a way that all text lines are
 parallel to bottom/top edge of page and creases/folds/curving of page into
 spine of book has been corrected.
 
@@ -185,7 +185,7 @@ Detects the [reading order](#reading-order) of [blocks](#block).
 ### Cropping
 
 Detecting the print space in a page, as opposed to the margins. It is a form of
-[block segmentation](#block-segmentation)
+[block segmentation](#block-segmentation) **(In my opinion cropping selects the whole page not only the print space!? vh)**
 
 Controlled term: `preprocessing/optimization/cropping`.
 
@@ -199,12 +199,12 @@ Segmentation means detecting areas within an image.
 
 Specific segmentation algorithms are labelled by the semantics of the regions
 they detect not the semantics of the input, i.e. an algorithm that detects
-blocks is called [block segmentation](#block-segmentation).
+blocks is called [block segmentation](#block-segmentation). **(Has block a semantic? I don't think so vh)**
 
 ### Block segmentation
 
 Segment an image into [blocks](#block). Also determines whether this is a text
-or non-text block (e.g. images).
+or non-text block (e.g. images). **(text vs. non-text is not only segmentation!? It's segmentation + classification vh)**
 
 Controlled term:
 - `SEG-BLOCK` (`USE`)
@@ -215,7 +215,7 @@ Controlled term:
 Determine the [type](#block-type) of a detected block.
 
 ### Line segmentation
-Segment [blocks](#block) into [textlines](#textline).
+Segment text [blocks](#block) into [textlines](#textline).
 
 Controlled term:
 - `SEG-LINE` (`USE`)
@@ -235,13 +235,23 @@ Segment a [textline](#textline) into [glyphs](#glyph)
 
 Controlled term: `SEG-GLYPH`
 
+### Text recognition
+
+**TODO**
+
+Transkript segmented [glyphs](#glyph) into text.
+
+### Text optimization
+
+**TODO**
+
+Correct transkripted texts with lexica, ...
+
 ## Data Persistence
 
 ### Software repository
 
-**TODO** wrong use of document analysis
-
-The software repository contains all document analysis algorithms developed
+The software repository contains all OCR-D algorithms and tools developed
 during the project including tests. It will also contain the documentation and
 installation instructions for deploying a document analysis workflow.
 
@@ -251,19 +261,15 @@ Contains all the [ground truth](#ground-truth) data.
 
 ### Research data repository
 
-**TODO** wrong use of document analysis
-
-The research data repository contains the results of all
+The research data repository may contain the results of all
 [activities](#activities) during document analysis. At least it contains the
 end results of every processed document and its full provenance. The research
 data repository must be available locally.
 
 ### Model repository
 
-**TODO** wrong use of document analysis
-
-Contains all trained (OCR) models for document analysis. The model repository
-must be available locally. Ideally, a publicly available model repository will
+Contains all trained (OCR) models for text recognition. The model repository
+has to be available at least locally. Ideally, a publicly available model repository will
 be developed.
 
 
