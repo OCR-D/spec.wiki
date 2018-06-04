@@ -185,7 +185,7 @@ Detects the [reading order](#reading-order) of [blocks](#block).
 ### Cropping
 
 Detecting the print space in a page, as opposed to the margins. It is a form of
-[block segmentation](#block-segmentation) **(In my opinion cropping selects the whole page not only the print space!? vh)**
+[block segmentation](#block-segmentation).
 
 Controlled term: `preprocessing/optimization/cropping`.
 
@@ -199,12 +199,12 @@ Segmentation means detecting areas within an image.
 
 Specific segmentation algorithms are labelled by the semantics of the regions
 they detect not the semantics of the input, i.e. an algorithm that detects
-blocks is called [block segmentation](#block-segmentation). **(Has block a semantic? I don't think so vh)**
+blocks is called [block segmentation](#block-segmentation).
 
 ### Block segmentation
 
 Segment an image into [blocks](#block). Also determines whether this is a text
-or non-text block (e.g. images). **(text vs. non-text is not only segmentation!? It's segmentation + classification vh)**
+or non-text block (e.g. images).
 
 Controlled term:
 - `SEG-BLOCK` (`USE`)
