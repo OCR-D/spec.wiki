@@ -34,8 +34,11 @@
 	* [Block segmentation](#block-segmentation)
 	* [Block classification](#block-classification)
 	* [Line segmentation](#line-segmentation)
+	* [OCR](#ocr)
 	* [Word segmentation](#word-segmentation)
 	* [Glyph segmentation](#glyph-segmentation)
+	* [Text recognition](#text-recognition)
+	* [Text optimization](#text-optimization)
 * [Data Persistence](#data-persistence)
 	* [Software repository](#software-repository)
 	* [Ground Truth repository](#ground-truth-repository)
@@ -46,7 +49,7 @@
 	* [Layout analysis](#layout-analysis)
 	* [Text recognition and optimization](#text-recognition-and-optimization)
 	* [Model training](#model-training)
-	* [Long-term preservation](#long-term-preservation)
+	* [Long-term preservation and persistence](#long-term-preservation-and-persistence)
 	* [Quality assurance](#quality-assurance)
 
 <!-- END-MARKDOWN-TOC -->
@@ -63,7 +66,7 @@ The semantics or function of a [block](#block) such as heading, page number, col
 
 ### Glyph
 
-**TODO**
+Within OCR-D, a glyph is the atomic unit within a [word](#word).
 
 ### Grapheme Cluster
 
@@ -221,6 +224,10 @@ Controlled term:
 - `SEG-LINE` (`USE`)
 - `layout/segmentation/line` (step)
 
+### OCR
+
+Map pixel areas to [glyphs](#glyph) and [words](#words). Can
+
 ### Word segmentation
 
 Segment a [textline](#textline) into [words](#word)
@@ -237,15 +244,13 @@ Controlled term: `SEG-GLYPH`
 
 ### Text recognition
 
-**TODO**
-
-Transkript segmented [glyphs](#glyph) into text.
+See [OCR](#ocr).
 
 ### Text optimization
 
-**TODO**
-
-Correct transkripted texts with lexica, ...
+Text optimization encompasses the manipulations to the text based on the steps
+up to and including text recognition. This includes (semi-)automatically correcting
+recognition errors, orthographical harmonization, fixing segmentation errors etc.
 
 ## Data Persistence
 
@@ -272,7 +277,6 @@ Contains all trained (OCR) models for text recognition. The model repository
 has to be available at least locally. Ideally, a publicly available model repository will
 be developed.
 
-
 ## OCR-D modules
 
 The [OCR-D project](https://ocr-d.de) divided the various elements of an OCR
@@ -280,24 +284,27 @@ workflow into six modules.
 
 ### Image preprocessing
 
-**TODO**
+Manipulating the input images for subsequent layout analysis and text recognition.
 
 ### Layout analysis
 
-**TODO**
+Detection of structure within the page.
 
 ### Text recognition and optimization
 
-**TODO**
+Recognition of text and post-correction of recognition errors.
 
 ### Model training
 
-**TODO**
+Generating data files from aligned ground truth text and images to configure
+the prediction of text and layout recognition engines.
 
-### Long-term preservation
+### Long-term preservation and persistence
 
-**TODO**
+Storing results of OCR and OLR indefinitely, taking into account versioning,
+multiple runs, provenance/parametrization and providing access to these saved
+snapshots in a granular fashion.
 
 ### Quality assurance
 
-**TODO**
+Providing measures, algorithms and software to estimate the quality of the [individual processes](#activities) within the OCR-D domain.
